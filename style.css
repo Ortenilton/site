@@ -771,10 +771,36 @@ a:hover {
 /* ================= RODAPÉ ================= */
 /* ========================================== */
 footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
     text-align: center;
-    padding: 18px 0;
+    padding: 28px 0 18px;
     background: var(--dark);
     border-top: 1px solid rgba(255, 255, 255, .08);
+}
+
+.back-to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .2);
+    background: rgba(255, 255, 255, .04);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform .2s, background-color .2s, border-color .2s;
+}
+
+.back-to-top:hover {
+    color: #fff;
+    background: var(--red);
+    border-color: var(--red);
+    transform: translateY(-2px);
 }
 
 .copy {
