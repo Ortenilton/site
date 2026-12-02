@@ -658,6 +658,18 @@ a:hover {
     color: var(--muted);
 }
 
+.item-talk {
+    margin-top: 8px;
+    font-size: 15px;
+    color: var(--text);
+}
+
+.list-note {
+    margin-top: 16px;
+    font-size: 15px;
+    color: var(--muted);
+}
+
 .badge {
     display: inline-block;
     font-size: 12px;
