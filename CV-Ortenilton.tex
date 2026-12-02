@@ -4,6 +4,10 @@
 \usepackage[utf8]{inputenc}
 \usepackage{needspace}
 
+% Links sem caixa: texto em vermelho escuro (mesmo tom do site)
+\definecolor{cvlink}{rgb}{0.65,0,0}
+\hypersetup{colorlinks=true, urlcolor=cvlink, linkcolor=cvlink, citecolor=cvlink}
+
 \renewcommand{\adddocumentheader}[1]{{\huge #1}}
 \makeatletter
 \patchcmd{\@maketitle}
