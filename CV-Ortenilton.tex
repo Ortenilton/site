@@ -14,6 +14,41 @@
 \makeatother
 
 
+% ------------------------------------------------------------------
+% Linha do tempo redesenhada: cada item desenha um único trecho de
+% linha vertical que encaixa exatamente no próximo (sem sobreposição),
+% com um marcador na altura da primeira linha e datas alinhadas.
+% ------------------------------------------------------------------
+\makeatletter
+\newsavebox\tl@datebox
+\newsavebox\tl@textbox
+\newlength\tl@top
+\newlength\tl@bot
+\newlength\tl@gap
+\newlength\tl@datewidth
+\setlength\tl@gap{4mm}
+\setlength\tl@datewidth{0.19\textwidth}
+\renewcommand{\starttimeline}{\par\vspace{0.25cm}}
+\renewcommand{\stoptimeline}{\par\vspace{0.2cm}}
+\renewcommand{\timelinespacer}{}
+\renewcommand{\timelineitem}[2]{%
+	\par\nointerlineskip
+	\sbox\tl@datebox{\begin{minipage}[t]{\tl@datewidth}\raggedright\leavevmode\ignorespaces\addtimelineheader{#1}\end{minipage}}%
+	\sbox\tl@textbox{\begin{minipage}[t]{\dimexpr\textwidth-\tl@datewidth-8mm\relax}\leavevmode\ignorespaces#2\end{minipage}}%
+	\setlength\tl@top{\ht\tl@textbox}%
+	\ifdim\ht\tl@datebox>\tl@top\setlength\tl@top{\ht\tl@datebox}\fi
+	\setlength\tl@bot{\dp\tl@textbox}%
+	\ifdim\dp\tl@datebox>\tl@bot\setlength\tl@bot{\dp\tl@datebox}\fi
+	{\parskip=0pt\noindent
+	\usebox\tl@datebox\hspace{3mm}%
+	\makebox[0pt][c]{\raisebox{-\dimexpr\tl@bot+\tl@gap\relax}[0pt][0pt]{\color{verylightgrey}\rule{0.8pt}{\dimexpr\tl@top+\tl@bot+\tl@gap\relax}}}%
+	\makebox[0pt][c]{\color{lightgrey}$\bullet$}%
+	\hspace{5mm}%
+	\usebox\tl@textbox\par}%
+	\vskip\tl@gap\relax
+}
+\makeatother
+
 % personal details
 \author{\textbf{Ortenilton Filho}\\[0.2em]{\normalsize Ph.D. Candidate in Mathematics}}   %
 %\yourname{Ortenilton S. Filho}
