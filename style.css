@@ -658,6 +658,31 @@ a:hover {
     color: var(--muted);
 }
 
+.lang-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.lang-grid li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 22px 24px;
+    border-top: 3px solid var(--red);
+}
+
+.lang-name {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.lang-level {
+    font-size: 15px;
+    color: var(--muted);
+}
+
 .item-talk {
     margin-top: 8px;
     font-size: 15px;
@@ -884,7 +909,8 @@ footer {
 
     .bio-grid,
     .contact-grid,
-    .cards-2 {
+    .cards-2,
+    .lang-grid {
         grid-template-columns: 1fr;
     }
 
