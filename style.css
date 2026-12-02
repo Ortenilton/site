@@ -693,11 +693,15 @@ a:hover {
 }
 
 /* ---------- Eventos agrupados por ano (abre/fecha) ---------- */
-.year-group {
-    border-bottom: 1px solid var(--line);
+.year-list {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
 }
 
-.year-group:first-of-type {
+.year-group + .year-group {
     border-top: 1px solid var(--line);
 }
 
@@ -706,7 +710,7 @@ a:hover {
     display: flex;
     align-items: center;
     gap: 14px;
-    padding: 18px 4px;
+    padding: 18px 28px;
     cursor: pointer;
     user-select: none;
 }
@@ -746,8 +750,12 @@ a:hover {
     transform: rotate(180deg);
 }
 
+.year-group summary:hover {
+    background: var(--bg-alt);
+}
+
 .year-group .timeline {
-    padding-bottom: 22px;
+    padding: 4px 24px 24px;
 }
 
 .year-group .timeline li {
@@ -1036,6 +1044,14 @@ footer {
 
     .pub-year {
         width: 64px;
+    }
+
+    .year-group summary {
+        padding: 16px 18px;
+    }
+
+    .year-group .timeline {
+        padding: 2px 12px 16px;
     }
 
     .timeline li,
