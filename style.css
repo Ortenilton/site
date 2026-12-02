@@ -210,7 +210,7 @@ a:hover {
     --hero-photo: url("img/hero-coimbra.jpg");
     background:
         radial-gradient(ellipse 80% 60% at 50% 110%, rgba(204, 0, 0, .45), transparent 70%),
-        linear-gradient(180deg, rgba(17, 17, 17, .62) 0%, rgba(17, 17, 17, .55) 45%, rgba(17, 17, 17, .85) 100%),
+        linear-gradient(180deg, rgba(17, 17, 17, .72) 0%, rgba(17, 17, 17, .66) 45%, rgba(17, 17, 17, .9) 100%),
         var(--hero-photo) center 65% / cover no-repeat,
         var(--dark);
     position: relative;
