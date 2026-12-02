@@ -28,11 +28,15 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     // ---------- Cabeçalho muda de cor ao rolar ----------
+    // Fica transparente sobre a foto do topo e translúcido depois dela
+    const hero = document.querySelector('.hero');
     function atualizarCabecalho() {
-        header.classList.toggle('scrolled', window.scrollY > 40);
+        const limite = hero ? hero.offsetHeight - header.offsetHeight : 40;
+        header.classList.toggle('scrolled', window.scrollY > limite);
     }
     atualizarCabecalho();
     window.addEventListener('scroll', atualizarCabecalho, { passive: true });
+    window.addEventListener('resize', atualizarCabecalho);
 
     // ---------- Destaca no menu a seção visível ----------
     const linksMenu = document.querySelectorAll('.main-nav a');

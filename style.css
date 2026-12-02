@@ -104,10 +104,15 @@ a:hover {
 
 .site-header.scrolled,
 .site-header.menu-open {
-    background: rgba(255, 255, 255, .86);
-    backdrop-filter: saturate(180%) blur(14px);
-    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    background: rgba(255, 255, 255, .55);
+    backdrop-filter: saturate(180%) blur(18px);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
     box-shadow: 0 1px 0 var(--line);
+}
+
+/* Com o menu do celular aberto, a barra acompanha o painel claro */
+.site-header.menu-open {
+    background: #fff;
 }
 
 .header-inner {
@@ -808,9 +813,7 @@ footer {
         top: var(--header-h);
         left: 0;
         right: 0;
-        background: rgba(255, 255, 255, .97);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
+        background: #fff;
         box-shadow: 0 12px 24px rgba(0, 0, 0, .08);
         max-height: 0;
         overflow: hidden;
