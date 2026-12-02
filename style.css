@@ -660,26 +660,35 @@ a:hover {
 
 .lang-grid {
     list-style: none;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
-.lang-grid li {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 22px 24px;
-    border-top: 3px solid var(--red);
+.lang-grid li.card {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 10px 18px;
+    border-radius: 999px;
+}
+
+.lang-grid li.card::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--red);
+    align-self: center;
 }
 
 .lang-name {
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 700;
 }
 
 .lang-level {
-    font-size: 15px;
+    font-size: 14px;
     color: var(--muted);
 }
 
@@ -971,8 +980,7 @@ footer {
 
     .bio-grid,
     .contact-grid,
-    .cards-2,
-    .lang-grid {
+    .cards-2 {
         grid-template-columns: 1fr;
     }
 
