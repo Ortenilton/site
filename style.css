@@ -683,6 +683,68 @@ a:hover {
     color: var(--muted);
 }
 
+/* ---------- Eventos agrupados por ano (abre/fecha) ---------- */
+.year-group {
+    border-bottom: 1px solid var(--line);
+}
+
+.year-group:first-of-type {
+    border-top: 1px solid var(--line);
+}
+
+.year-group summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 4px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.year-group summary::-webkit-details-marker {
+    display: none;
+}
+
+.year {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    transition: color .2s;
+}
+
+.year-group summary:hover .year {
+    color: var(--red);
+}
+
+.year-count {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px 10px;
+}
+
+.year-icon {
+    margin-left: auto;
+    color: var(--red);
+    transition: transform .25s ease;
+}
+
+.year-group[open] .year-icon {
+    transform: rotate(180deg);
+}
+
+.year-group .timeline {
+    padding-bottom: 22px;
+}
+
+.year-group .timeline li {
+    grid-template-columns: 70px 1fr;
+}
+
 .item-talk {
     margin-top: 8px;
     font-size: 15px;
@@ -968,7 +1030,8 @@ footer {
         width: 64px;
     }
 
-    .timeline li {
+    .timeline li,
+    .year-group .timeline li {
         grid-template-columns: 1fr;
         gap: 6px;
         padding: 18px 20px;
