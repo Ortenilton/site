@@ -694,7 +694,7 @@ a:hover {
 
 /* ---------- Eventos agrupados por ano (abre/fecha) ---------- */
 .year-list {
-    background: var(--bg);
+    background: rgba(255, 255, 255, .55);
     border: 1px solid var(--line);
     border-radius: 20px;
     box-shadow: var(--shadow);
