@@ -38,7 +38,7 @@
 \renewcommand{\timelineitem}[2]{%
 	\par\nointerlineskip
 	\sbox\tl@datebox{\begin{minipage}[t]{\tl@datewidth}\raggedright\leavevmode\ignorespaces\addtimelineheader{#1}\end{minipage}}%
-	\sbox\tl@textbox{\begin{minipage}[t]{\dimexpr\textwidth-\tl@datewidth-8mm\relax}\leavevmode\ignorespaces#2\end{minipage}}%
+	\sbox\tl@textbox{\begin{minipage}[t]{\dimexpr\textwidth-\tl@datewidth-8mm\relax}\raggedright\leavevmode\ignorespaces#2\end{minipage}}%
 	\setlength\tl@top{\ht\tl@textbox}%
 	\ifdim\ht\tl@datebox>\tl@top\setlength\tl@top{\ht\tl@datebox}\fi
 	\setlength\tl@bot{\dp\tl@textbox}%
@@ -369,36 +369,44 @@ Coordenação de Aperfeiçoamento de Pessoal de Nível Superior (CAPES)
 %Participation in events
 %====================================================================	
 
-\addheadertext{Participation in events}
+\addheadertext{Events and talks}
 	
 	\starttimeline
 	
 
 
 	\timelineitem{\footnotesize{Nov 2026 }}{
-		\addsubheader{PDE@UTAD -- A One-Day Meeting on Partial Differential Equations} University of Trás-os-Montes and Alto Douro, Vila Real, Portugal
-
+		\addsubheader{PDE@UTAD -- A One-Day Meeting on Partial Differential Equations} University of Trás-os-Montes and Alto Douro, Vila Real, Portugal\\
+		\textit{Contributed talk}: Vanishing viscosity rates via the Nonlinear adjoint method
 	}
 
 	\timelinespacer
 
 	\timelineitem{\footnotesize{Nov 2026 }}{
-		\addsubheader{Nonlinear PDEs in Salzburg 2026} Paris Lodron University of Salzburg, Salzburg, Austria
-
+		\addsubheader{Nonlinear PDEs in Salzburg 2026} Paris Lodron University of Salzburg, Salzburg, Austria\\
+		\textit{Contributed talk}: Vanishing viscosity rates via the Nonlinear adjoint method
 	}
 
 	\timelinespacer
 
 	\timelineitem{\footnotesize{Sep 2026 }}{
-		\addsubheader{Encontro Nacional da Sociedade Portuguesa de Matemática (ENSPM26)} Instituto Superior Técnico, Lisbon, Portugal
+		\addsubheader{Encontro Nacional da Sociedade Portuguesa de Matemática (ENSPM26)} Instituto Superior Técnico, Lisbon, Portugal\\
+		\textit{Oral presentation}: Vanishing viscosity rates via the Nonlinear adjoint method\\
+		\textit{Oral presentation}: A numerical scheme for nonlocal Hamilton--Jacobi equations with nonsymmetric kernels
+	}
 	
+	\timelinespacer
+
+	\timelineitem{\footnotesize{Jun 2026}}{
+		\addsubheader{Research Seminar Program (Ph.D. student seminar)} University of Coimbra, Coimbra, Portugal\\
+		\textit{Oral presentation}: A numerical scheme for nonlocal Hamilton--Jacobi equations with nonsymmetric kernels
 	}
 	
 	\timelinespacer
 	
 		\timelineitem{\footnotesize{Jul 2025 }}{
-		\addsubheader{Nonlinear PDEs in Guimarães 2025} University of Minho, Guimarães, Portugal
-	
+		\addsubheader{Nonlinear PDEs in Guimarães 2025} University of Minho, Guimarães, Portugal\\
+		\textit{Poster presentation}: A numerical scheme for the fractional vanishing viscosity methods for Hamilton--Jacobi equations
 	}
 	
 	\timelinespacer
@@ -491,61 +499,6 @@ Coordenação de Aperfeiçoamento de Pessoal de Nível Superior (CAPES)
 	\timelinespacer
 	
 
-\stoptimeline
-
-
-%------------------------------------------------
-% Talks and Presentations
-%------------------------------------------------
-
-\needspace{8\baselineskip}
-\addheadertext{Talks and presentations}
-\starttimeline
-\timelineitem{\footnotesize{Nov 2026}}{
-  		\addsubheader{Vanishing viscosity rates via the Nonlinear adjoint method}
-  		\textit{Contributed talk}, PDE@UTAD -- A One-Day Meeting on Partial Differential Equations \\
-  		University of Trás-os-Montes and Alto Douro, Vila Real, Portugal
-}
-
-\timelinespacer
-
-\timelineitem{\footnotesize{Nov 2026}}{
-  		\addsubheader{Vanishing viscosity rates via the Nonlinear adjoint method}
-  		\textit{Contributed talk}, Nonlinear PDEs in Salzburg 2026 \\
-  		Paris Lodron University of Salzburg, Salzburg, Austria
-}
-
-\timelinespacer
-
-\timelineitem{\footnotesize{Sep 2026}}{
-\addsubheader{Vanishing viscosity rates via the Nonlinear adjoint method}
-\textit{Oral presentation}, Encontro Nacional da Sociedade Portuguesa de Matemática (ENSPM26)\\
-Instituto Superior Técnico, Lisbon, Portugal
-}
-
-\timelinespacer
-
-\timelineitem{\footnotesize{Sep 2026}}{
-\addsubheader{A numerical scheme for nonlocal Hamilton-Jacobi equations with nonsymmetric kernels}
-\textit{Oral presentation}, Encontro Nacional da Sociedade Portuguesa de Matemática (ENSPM26)\\
-Instituto Superior Técnico, Lisbon, Portugal
-}
-
-\timelinespacer
-
-\timelineitem{\footnotesize{Jun 2026}}{
-\addsubheader{A numerical scheme for nonlocal Hamilton--Jacobi equations with nonsymmetric kernels}
-\textit{Oral presentation}, Research Seminar Program (Ph.D. student seminar)\\
-University of Coimbra, Coimbra, Portugal
-}
-
-\timelinespacer
-
-\timelineitem{\footnotesize{Jul 2025}}{
-\addsubheader{A numerical scheme for the fractional vanishing viscosity methods for Hamilton-Jacobi equations}
-\textit{Poster presentation}, Nonlinear PDEs in Guimarães 2025\\
-University of Minho, Guimarães, Portugal
-}
 \stoptimeline
 
 
