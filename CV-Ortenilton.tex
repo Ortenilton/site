@@ -17,6 +17,9 @@
 {\PackageError{cv-layout}{Could not remove title column spacing}{Check the harnon-cv title definition.}}
 \makeatother
 
+% Espaço menor entre o fim de uma seção e o título da próxima
+\renewenvironment{sectionheader}{\par\needspace{7\baselineskip}\vspace{0.75cm}\color{darkgrey}\LARGE\noindent}{\par\vspace{3mm}}
+
 
 % ------------------------------------------------------------------
 % Linha do tempo redesenhada: cada item desenha um único trecho de
@@ -150,6 +153,16 @@ Federal University of Sergipe, Brazil
 }
 \stoptimeline
 
+\vspace{.1in}
+\noindent \textbf{Thesis examination committees}\\
+\starttimeline
+\timelineitem{\footnotesize{2025}}{
+\addsubheader{Member, B.Sc. examination committee}
+Candidate: Elisson Oliveira\\
+Federal University of Sergipe (UFS), Brazil
+}
+\stoptimeline
+
 
 \addheadertext{List of publications}
 
@@ -189,8 +202,6 @@ Federal University of Sergipe, Brazil
 %	\vspace{.1in}
 
 % Usa o enumerate simples para listar
-
-\vspace{.2in}
 
 %\noindent \textbf{Books published}
 
@@ -301,9 +312,6 @@ Coordenação de Aperfeiçoamento de Pessoal de Nível Superior (CAPES)
 	
 
 	%\stoptimeline
-	
-	
-\vspace{.5in}
 
 
 %====================================================================
@@ -360,9 +368,6 @@ Coordenação de Aperfeiçoamento de Pessoal de Nível Superior (CAPES)
 	\timelinespacer				
 	
 	\stoptimeline
-
-
-\vspace{.5in}
 
 
 %====================================================================
