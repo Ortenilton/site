@@ -16,7 +16,27 @@
     --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px rgba(16, 24, 40, .06);
     --header-h: 64px;
     --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --glass: rgba(255, 255, 255, .55);
+    --badge-muted-bg: #eef0f3;
+    color-scheme: light;
 }
+
+/* ---------- Modo noturno ---------- */
+[data-theme="dark"] {
+    --red: #ff5252;
+    --red-dark: #ff7a7a;
+    --red-soft: rgba(255, 82, 82, .14);
+    --text: #e8e9ec;
+    --muted: #a3a9b4;
+    --line: #2b2e35;
+    --bg: #16181c;
+    --bg-alt: #1d2025;
+    --glass: rgba(22, 24, 28, .6);
+    --badge-muted-bg: #2a2d34;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .35);
+    color-scheme: dark;
+}
+
 
 /* ========================================== */
 /* ================== BASE ================== */
@@ -104,7 +124,7 @@ a:hover {
 
 .site-header.scrolled,
 .site-header.menu-open {
-    background: rgba(255, 255, 255, .55);
+    background: var(--glass);
     backdrop-filter: saturate(180%) blur(18px);
     -webkit-backdrop-filter: saturate(180%) blur(18px);
     box-shadow: 0 1px 0 var(--line);
@@ -112,7 +132,7 @@ a:hover {
 
 /* Com o menu do celular aberto, a barra acompanha o painel claro */
 .site-header.menu-open {
-    background: #fff;
+    background: var(--bg);
 }
 
 .header-inner {
@@ -122,9 +142,11 @@ a:hover {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 6px;
 }
 
 .brand {
+    margin-right: auto;
     font-weight: 800;
     font-size: 18px;
     letter-spacing: -.01em;
@@ -168,6 +190,57 @@ a:hover {
 .site-header.scrolled .main-nav a.active {
     color: var(--red);
     background: var(--red-soft);
+}
+
+/* Botão do modo noturno */
+.theme-toggle {
+    order: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: rgba(255, 255, 255, .85);
+    cursor: pointer;
+    transition: color .2s, background-color .2s, transform .3s;
+}
+
+.theme-toggle:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, .1);
+}
+
+.theme-toggle:active svg {
+    transform: rotate(-30deg);
+}
+
+.theme-toggle svg {
+    transition: transform .3s;
+}
+
+.site-header.scrolled .theme-toggle,
+.site-header.menu-open .theme-toggle {
+    color: var(--muted);
+}
+
+.site-header.scrolled .theme-toggle:hover,
+.site-header.menu-open .theme-toggle:hover {
+    color: var(--red);
+    background: var(--red-soft);
+}
+
+/* Lua no modo claro, sol no modo escuro */
+.theme-toggle .icon-sun,
+[data-theme="dark"] .theme-toggle .icon-moon {
+    display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+    display: block;
 }
 
 /* Botão hambúrguer (só no celular/tablet) */
@@ -501,7 +574,7 @@ a:hover {
     aspect-ratio: 1;
     object-fit: cover;
     border-radius: 50%;
-    border: 6px solid #fff;
+    border: 6px solid var(--bg);
     box-shadow: 0 0 0 2px var(--red), 0 20px 40px rgba(0, 0, 0, .15);
     margin-inline: auto;
 }
@@ -694,7 +767,7 @@ a:hover {
 
 /* ---------- Eventos agrupados por ano (abre/fecha) ---------- */
 .year-list {
-    background: rgba(255, 255, 255, .55);
+    background: var(--glass);
     border: 1px solid var(--line);
     border-radius: 20px;
     box-shadow: var(--shadow);
@@ -789,7 +862,7 @@ a:hover {
 
 .badge-muted {
     color: var(--muted);
-    background: #eef0f3;
+    background: var(--badge-muted-bg);
 }
 
 /* ---------- Contact ---------- */
@@ -946,6 +1019,12 @@ footer {
         display: block;
     }
 
+    .theme-toggle {
+        order: 0;
+        width: 44px;
+        height: 44px;
+    }
+
     .brand {
         opacity: 1;
     }
@@ -955,7 +1034,7 @@ footer {
         top: var(--header-h);
         left: 0;
         right: 0;
-        background: #fff;
+        background: var(--bg);
         box-shadow: 0 12px 24px rgba(0, 0, 0, .08);
         max-height: 0;
         overflow: hidden;
