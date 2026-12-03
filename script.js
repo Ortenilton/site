@@ -27,6 +27,36 @@ document.addEventListener('DOMContentLoaded', function () {
         if (e.key === 'Escape') fecharMenu();
     });
 
+    // ---------- Modo noturno ----------
+    const raiz = document.documentElement;
+    const btnTema = document.getElementById('theme-toggle');
+
+    function aplicarTema(tema) {
+        raiz.setAttribute('data-theme', tema);
+        const proximo = tema === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+        btnTema.setAttribute('aria-label', proximo);
+        btnTema.setAttribute('title', proximo);
+    }
+
+    if (btnTema) {
+        aplicarTema(raiz.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+
+        btnTema.addEventListener('click', function () {
+            const novo = raiz.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            aplicarTema(novo);
+            try { localStorage.setItem('tema', novo); } catch (e) {}
+        });
+
+        // Sem escolha salva, acompanha a mudança de tema do sistema
+        const temaSistema = window.matchMedia('(prefers-color-scheme: dark)');
+        const acompanhar = function (e) {
+            let salvo = null;
+            try { salvo = localStorage.getItem('tema'); } catch (err) {}
+            if (!salvo) aplicarTema(e.matches ? 'dark' : 'light');
+        };
+        if (temaSistema.addEventListener) temaSistema.addEventListener('change', acompanhar);
+    }
+
     // ---------- Cabeçalho muda de cor ao rolar ----------
     // Fica transparente sobre a foto do topo e translúcido depois dela
     const hero = document.querySelector('.hero');
