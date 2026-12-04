@@ -610,6 +610,11 @@ a:hover {
 }
 
 /* ---------- Publications ---------- */
+/* Espaço entre uma lista de artigos e o subtítulo seguinte */
+.pub-list + .subhead {
+    margin-top: 44px;
+}
+
 .pub-list {
     list-style: none;
     display: grid;
