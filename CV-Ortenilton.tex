@@ -17,8 +17,17 @@
 {\PackageError{cv-layout}{Could not remove title column spacing}{Check the harnon-cv title definition.}}
 \makeatother
 
+% Pula de página antes de um título só se não houver espaço para ele e
+% algumas linhas do conteúdo (sem "preferir" quebrar a página ali)
+\makeatletter
+\newcommand{\keepspace}[1]{\par\begingroup
+  \setlength{\dimen@}{#1}\dimen@ii\pagegoal \advance\dimen@ii-\pagetotal
+  \ifdim\dimen@>\dimen@ii \ifdim\dimen@ii>\z@ \vfil\fi \break \fi
+  \endgroup}
+\makeatother
+
 % Espaço menor entre o fim de uma seção e o título da próxima
-\renewenvironment{sectionheader}{\par\needspace{7\baselineskip}\vspace{0.75cm}\color{darkgrey}\LARGE\noindent}{\par\vspace{3mm}}
+\renewenvironment{sectionheader}{\keepspace{7\baselineskip}\vspace{0.5cm}\color{darkgrey}\LARGE\noindent}{\par\vspace{3mm}}
 
 
 % ------------------------------------------------------------------
@@ -70,6 +79,8 @@
 \begin{document}
 
 \maketitle
+% mantém o espaço original entre o cabeçalho e a primeira seção
+\vspace{0.25cm}
 \addheadertext{Research interests}
 
 My research focuses on the analysis of nonlinear partial differential equations, particularly Hamilton--Jacobi equations and the theory of viscosity solutions. My current interests include vanishing viscosity methods, nonlocal and fractional equations, regularity theory, and the development and analysis of numerical schemes for nonlinear PDEs.	
